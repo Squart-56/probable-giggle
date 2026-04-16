@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kibingoti Fantasy Shooter</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #gameCanvas { border: 1px solid #000; margin: auto; display: block; }
+        .hidden { display: none; }
+        #leaderboard { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Kibingoti Fantasy Shooter</h1>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="leaderboard" class="hidden">
+        <h2>Leaderboard</h2>
+        <ol id="scoreList"></ol>
+    </div>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let player, enemies, powerUps, score;
+        let gameInterval;
+
+        function init() {
+            player = { x: 400, y: 500, width: 50, height: 50, score: 0, abilities: [] };
+            enemies = [];
+            powerUps = [];
+            score = 0;
+            gameInterval = setInterval(updateGameArea, 20);
+        }
+
+        function updateGameArea() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawPlayer();
+            // ... more game logic here (movement, collisions, etc.)
+            drawEnemies();
+            drawPowerUps();
+            // Increase difficulty logic here
+        }
+
+        function drawPlayer() {
+            ctx.fillStyle = 'blue';
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+        }
+
+        function drawEnemies() {
+            enemies.forEach(enemy => {
+                ctx.fillStyle = 'red';
+                ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+            });
+        }
+
+        function drawPowerUps() {
+            powerUps.forEach(powerUp => {
+                ctx.fillStyle = 'green';
+                ctx.fillRect(powerUp.x, powerUp.y, powerUp.width, powerUp.height);
+            });
+        }
+
+        function addEnemy() {
+            // Logic to add enemies
+        }
+
+        function addPowerUp() {
+            // Logic to add power ups
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            document.getElementById('leaderboard').classList.remove('hidden');
+            updateLeaderboard();
+        }
+
+        function updateLeaderboard() {
+            // Logic to update and display leaderboard
+        }
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
